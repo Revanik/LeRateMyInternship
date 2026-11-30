@@ -16,8 +16,8 @@ Open http://localhost:8080. Stop with Ctrl+C, then `docker compose down`
 ## Features
 
 - **Create an account and log in.** Select **Sign up**, enter your email, and create and confirm a password of at least eight characters. Log in with those credentials to open **My account**.
-- **Write and rate an internship review.** Select **Write a review** from the homepage or the **Reviews** page. Enter the company, position, review title, and review text, choose an overall rating from 1 to 5, and select **Publish**. Your review appears on the **Reviews** page.
-- **Browse and search reviews.** Open **Reviews** to read published reviews, newest first. Enter a company, position, or review title in **Search Reviews** and select **Search**. Select **Clear Search** to see all reviews again.
+- **Write and rate an internship review.** Select **Write a review** from the homepage or the **Reviews** page. Enter the company, position, location, relevant major, review title, and review text. Choose Paid or Unpaid and an overall rating from 1 to 5, then select **Publish**. Your review appears on the **Reviews** page.
+- **Browse, search, and filter reviews.** Open **Reviews** to read published reviews, newest first. Enter a company, position, or review title in **Search Reviews**. Optionally filter by location, company, time posted (past 7 or 30 days), compensation (Paid or Unpaid), and major, then select **Apply**. Results must match every selected filter. Text filters ignore capitalization and allow partial matches. **Clear filters** keeps your keyword search; **Clear Search** shows all reviews again. Reviews created before these fields were added remain visible, but do not match filters for information they lack.
 
 We plan to build our system using Java 25 and Spring Boot for the backend, Thymeleaf with HTML, CSS, and JavaScript for the frontend, and PostgreSQL for the database. One thing we are unsure about is how to verify that reviewers’ work email addresses are legitimate and confirm that they actually worked at the company they are reviewing.
 
