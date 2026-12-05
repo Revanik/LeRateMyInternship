@@ -1,0 +1,86 @@
+/* Homepage only. The accessible, non-animated layout is the default. */
+.home-wrap { width: min(100%, var(--content-width)); margin-inline: auto; padding-inline: 32px; }
+.hero { position: relative; }
+.hero-stage { padding: 24px 24px 32px; text-align: center; }
+.hero-heading { position: relative; z-index: 3; }
+.hero-heading h1 { font-size: clamp(3.2rem, 5.5vw, 4.5rem); line-height: .98; margin: 0; }
+.hero-heading h1 span { color: var(--action); }
+.hero-heading p { margin: 12px auto 20px; max-width: 480px; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.company-scene { position: relative; max-width: 1100px; margin: 24px auto; animation: scene-enter 500ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes scene-enter { from { opacity: .85; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.portrait { width: 245px; max-width: 60%; margin-inline: auto; }
+.portrait-art { width: 100%; height: auto; display: block; overflow: hidden; }
+.portrait-jaw { transform: translateY(-44px); }
+.company-links { list-style: none; margin: 16px auto 0; padding: 0; max-width: 900px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.company-tile { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; height: 112px; border-radius: 16px; background: var(--surface); font-size: .8rem; font-weight: 700; transition: transform 180ms, background-color 180ms; }
+.company-tile img { width: 44px; height: 44px; object-fit: contain; }
+.company-tile .wide-logo { width: 92px; height: 44px; }
+[data-company="google"] .company-tile { background: #e6edfc; }
+[data-company="microsoft"] .company-tile { background: #f9e4dd; }
+[data-company="amazon"] .company-tile { background: #faedcf; }
+[data-company="nvidia"] .company-tile { background: #e6efd2; }
+[data-company="nike"] .company-tile { background: #efe7df; }
+[data-company="spotify"] .company-tile { background: #dceee1; }
+.company-tile:hover { transform: translateY(-2px); }
+.company-tile:active { transform: translateY(1px); }
+.hero-actions { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; position: relative; z-index: 3; }
+.scroll-cue { display: none; }
+.hero.scroll-enabled { height: 200svh; }
+.scroll-enabled .hero-stage { position: sticky; top: var(--nav-height); height: calc(100svh - var(--nav-height)); min-height: 600px; display: flex; flex-direction: column; }
+.scroll-enabled .company-scene { width: 100%; flex: 1; min-height: 240px; margin-block: 12px; }
+.scroll-enabled .portrait { position: absolute; height: 100%; max-height: 440px; width: auto; max-width: none; aspect-ratio: 270 / 430; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%) scale(var(--portrait-scale, 1)); transform-origin: 50% 54%; z-index: 1; }
+.scroll-enabled .portrait-art { height: 100%; width: 100%; }
+.scroll-enabled .company-links { position: absolute; inset: 0; display: block; margin: 0; max-width: none; }
+.scroll-enabled .company-slot { position: absolute; width: 144px; height: 112px; left: 50%; top: 54%; margin: -56px 0 0 -72px; opacity: 0; z-index: 2; }
+.scroll-enabled .company-tile { height: 100%; }
+.scroll-enabled .scroll-cue { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 0; color: var(--muted); font-size: .75rem; }
+.scroll-cue img { width: 16px; height: 16px; }
+.discovery { background: #eceee5; min-height: 100svh; display: flex; align-items: center; padding-block: 96px; }
+.discovery-layout { display: grid; grid-template-columns: 1fr 1.05fr; align-items: start; gap: 80px; }
+.discovery h2 { font-size: clamp(3rem, 4.5vw, 4.25rem); line-height: .98; margin: 0 0 32px; }
+.discovery h2 span { color: #627268; }
+.discovery-copy > p { max-width: 360px; margin: 0 0 24px; }
+.search-panel { padding: 40px; background: var(--surface); border-radius: 16px; scroll-margin-top: calc(var(--nav-height) + 32px); }
+.search-panel h3 { margin: 0 0 12px; font-size: 1.5rem; letter-spacing: -.03em; }
+.search-panel > p { color: var(--muted); margin: 0 0 32px; font-size: .95rem; }
+.search-form label { display: block; margin-bottom: 8px; }
+.search-controls { display: flex; flex-direction: column; gap: 12px; }
+.search-details { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.search-details p { margin: 0 0 20px; font-size: .9rem; color: var(--muted); }
+.search-details p:last-child { margin-bottom: 0; }
+.search-details strong { display: block; color: var(--ink); margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .discovery-layout { gap: 32px; }
+  .search-panel { padding: 28px; }
+  .scroll-enabled .company-slot { width: 120px; height: 100px; margin: -50px 0 0 -60px; }
+}
+@media (max-width: 760px) {
+  .home-wrap { padding-inline: 20px; }
+  .hero-stage { padding: 24px 16px; }
+  .hero-heading h1 { font-size: clamp(2.7rem, 9vw, 3.5rem); }
+  .hero-heading p { font-size: .875rem; max-width: 310px; margin-top: 16px; }
+  .scroll-enabled .hero-stage { min-height: 590px; }
+  .scroll-enabled .portrait { max-height: 350px; }
+  .company-links { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .company-tile { height: 92px; gap: 8px; font-size: .7rem; border-radius: 12px; }
+  .company-tile img { width: 34px; height: 34px; }
+  .company-tile .wide-logo { width: 66px; height: 34px; }
+  .scroll-enabled .company-slot { width: 88px; height: 82px; margin: -41px 0 0 -44px; }
+  .hero-actions { gap: 8px; flex-direction: column; }
+  .hero-actions .button { min-width: 230px; }
+  .hero-actions .text-link { font-size: .85rem; }
+  .scroll-enabled .scroll-cue { margin-top: 8px; }
+  .discovery { padding-block: 64px; }
+  .discovery-layout { grid-template-columns: 1fr; gap: 40px; }
+  .discovery h2 { font-size: 2.5rem; }
+  .discovery-copy > p { max-width: 480px; }
+}
+@media (max-height: 800px) and (min-width: 761px) {
+  .hero-heading h1 { font-size: 3.5rem; }
+  .hero-heading p { margin-top: 12px; }
+  .scroll-enabled .hero-stage { min-height: 0; padding-top: 16px; padding-bottom: 16px; }
+  .scroll-enabled .company-scene { min-height: 180px; }
+  .scroll-enabled .company-slot { height: 84px; margin-top: -42px; }
+  .company-tile img { height: 32px; }
+  .scroll-enabled .scroll-cue { margin-top: 8px; }
+}

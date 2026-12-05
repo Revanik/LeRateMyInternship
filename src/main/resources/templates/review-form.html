@@ -2,17 +2,9 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Write a review')}"></head>
 <body>
-  <header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
-      <a class="logo" th:href="@{/}">LeRateMyInternship</a>
-      <div class="nav-links">
-        <a th:href="@{/}">Home</a>
-        <a th:href="@{/reviews}">Reviews</a>
-      </div>
-    </nav>
-  </header>
+  <header th:replace="~{fragments/header :: header}"></header>
 
-  <main class="page">
+  <main id="main-content" class="page">
     <h1>Write a review</h1>
 
     <form class="review-form" th:action="@{/reviews}" th:object="${review}" method="post">
@@ -64,5 +56,6 @@
       <a class="review-link secondary" th:href="@{/}">Home</a>
     </form>
   </main>
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>
