@@ -25,6 +25,24 @@
         <span class="field-error" th:if="${#fields.hasErrors('positionTitle')}" th:errors="*{positionTitle}"></span>
       </p>
       <p>
+        <label>Location <input type="text" th:field="*{location}" maxlength="200" required placeholder="Pittsburgh, PA or Remote"></label>
+        <span class="field-error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></span>
+      </p>
+      <p>
+        <label>Relevant major <input type="text" th:field="*{major}" maxlength="200" required placeholder="Computer Science"></label>
+        <span class="field-error" th:if="${#fields.hasErrors('major')}" th:errors="*{major}"></span>
+      </p>
+      <p>
+        <label>Compensation
+          <select th:field="*{paid}" required>
+            <option value="">Choose...</option>
+            <option value="true">Paid</option>
+            <option value="false">Unpaid</option>
+          </select>
+        </label>
+        <span class="field-error" th:if="${#fields.hasErrors('paid')}" th:errors="*{paid}"></span>
+      </p>
+      <p>
         <label>Title <input type="text" th:field="*{title}"></label>
         <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
       </p>

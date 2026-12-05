@@ -31,6 +31,17 @@ public class Review {
     @Size(max = 200)
     private String positionTitle;
 
+    @NotBlank(message = "Location is required")
+    @Size(max = 200)
+    private String location;
+
+    @NotBlank(message = "Major is required")
+    @Size(max = 200)
+    private String major;
+
+    @NotNull(message = "Compensation is required")
+    private Boolean paid;
+
     @NotBlank(message = "Title is required")
     @Size(max = 150)
     private String title;
@@ -75,6 +86,30 @@ public class Review {
 
     public void setPositionTitle(String positionTitle) {
         this.positionTitle = positionTitle;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location == null ? null : location.trim();
+    }
+
+    public String getMajor() {
+        return major;
+    }
+
+    public void setMajor(String major) {
+        this.major = major == null ? null : major.trim();
+    }
+
+    public Boolean getPaid() {
+        return paid;
+    }
+
+    public void setPaid(Boolean paid) {
+        this.paid = paid;
     }
 
     public String getTitle() {
