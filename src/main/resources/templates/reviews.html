@@ -24,26 +24,57 @@
             placeholder="Search by company, position, or title"
           />
 
-          <button class="review-link" type="submit">Search</button>
-
+        </div>
+        <div class="review-filters">
+          <label for="filter-location">Location
+            <input id="filter-location" type="text" name="location" th:value="${location}" placeholder="City or Remote" />
+          </label>
+          <label for="filter-company">Company
+            <input id="filter-company" type="text" name="company" th:value="${company}" />
+          </label>
+          <label for="filter-posted">Time posted
+            <select id="filter-posted" name="postedWithin">
+              <option value="0" th:selected="${postedWithin == 0}">Any time</option>
+              <option value="7" th:selected="${postedWithin == 7}">Past 7 days</option>
+              <option value="30" th:selected="${postedWithin == 30}">Past 30 days</option>
+            </select>
+          </label>
+          <label for="filter-compensation">Compensation
+            <select id="filter-compensation" name="compensation">
+              <option value="" th:selected="${compensation == ''}">Any</option>
+              <option value="paid" th:selected="${compensation == 'paid'}">Paid</option>
+              <option value="unpaid" th:selected="${compensation == 'unpaid'}">Unpaid</option>
+            </select>
+          </label>
+          <label for="filter-major">Major
+            <input id="filter-major" type="text" name="major" th:value="${major}" />
+          </label>
+        </div>
+        <div class="review-search-controls">
+          <button class="review-link" type="submit">Apply</button>
+          <a class="review-link secondary" th:href="@{/reviews(q=${q})}">Clear filters</a>
           <a class="review-link secondary" th:href="@{/reviews}">
             Clear Search
           </a>
         </div>
       </form>
 
-      <p th:if="${#lists.isEmpty(reviews) and #strings.isEmpty(q)}">
+      <p th:if="${#lists.isEmpty(reviews) and not hasCriteria}">
         No reviews yet.
       </p>
 
-      <p th:if="${#lists.isEmpty(reviews) and not #strings.isEmpty(q)}">
-        No reviews matched your search.
+      <p th:if="${#lists.isEmpty(reviews) and hasCriteria}">
+        No reviews matched your search or filters.
       </p>
 
       <article class="review-card" th:each="r : ${reviews}">
         <h2 th:text="${r.title}">Title</h2>
 
         <p th:text="${r.companyName} + ' - ' + ${r.positionTitle}"></p>
+
+        <p th:if="${r.location != null}" th:text="'Location: ' + ${r.location}"></p>
+        <p th:if="${r.major != null}" th:text="'Major: ' + ${r.major}"></p>
+        <p th:if="${r.paid != null}" th:text="${r.paid} ? 'Compensation: Paid' : 'Compensation: Unpaid'"></p>
 
         <p
           class="review-date"
