@@ -3,10 +3,16 @@
 <head th:fragment="head(title)">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${title}">Title</title>
+  <meta name="description" content="Read firsthand internship experiences and ratings from students. Find reviews by company, location, major, compensation, and posting date.">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title th:text="${title}">LeRateMyInternship</title>
   <link rel="stylesheet" th:href="@{/css/main.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <link rel="preload" href="/fonts/barlow-condensed-bold.ttf" as="font" type="font/ttf" crossorigin>
   <script th:src="@{/js/main.js}" defer></script>
+  <script th:src="@{/js/home.js}" defer></script>
 </head>
-<body>
-</body>
+<body></body>
 </html>
